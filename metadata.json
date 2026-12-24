@@ -1,0 +1,6 @@
+{
+  "name": "Enlace",
+  "description": "Plataforma de llamadas, videollamadas y mensajería en tiempo real con servidor propio e integración con Gmail, lista para publicar en GitHub.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

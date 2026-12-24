@@ -1,0 +1,30 @@
+services:
+  enlace-server:
+    build: .
+    container_name: enlace-server
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DATA_DIR=/app/data
+    volumes:
+      - enlace-data:/app/data
+
+  # Servidor STUN/TURN propio opcional (Coturn) para atravesar redes corporativas/NAT estricto en la nube.
+  # Actívalo con: docker compose --profile turn up -d
+  coturn:
+    image: coturn/coturn:4.6-alpine
+    container_name: enlace-coturn
+    profiles: ["turn"]
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./coturn/turnserver.conf:/etc/coturn/turnserver.conf:ro
+    command: ["-c", "/etc/coturn/turnserver.conf"]
+
+volumes:
+  enlace-data:

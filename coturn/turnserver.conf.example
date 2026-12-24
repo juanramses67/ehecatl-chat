@@ -1,0 +1,24 @@
+# Copia este archivo a coturn/turnserver.conf y reemplaza los valores antes de iniciar Coturn.
+listening-port=3478
+tls-listening-port=5349
+
+# IP pública del servidor en la nube (obligatoria en AWS/GCP/Azure/VPS detrás de NAT)
+# external-ip=TU_IP_PUBLICA
+
+realm=turn.tudominio.com
+fingerprint
+lt-cred-mech
+
+# Cambia estas credenciales por valores fuertes y colócalos también en .env (TURN_USERNAME / TURN_CREDENTIAL)
+user=enlace_user:CAMBIA_ESTA_CONTRASENA_SEGURA
+
+# Rango de puertos UDP para medios WebRTC (abre estos puertos en el firewall de tu nube)
+min-port=49152
+max-port=65535
+
+no-multicast-peers
+no-loopback-peers
+denied-peer-ip=10.0.0.0-10.255.255.255
+denied-peer-ip=172.16.0.0-172.31.255.255
+denied-peer-ip=192.168.0.0-192.168.255.255
+log-file=stdout
